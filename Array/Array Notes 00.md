@@ -2,15 +2,15 @@
 
 ## 1. Theory, Types & Memory
 
-- fixed-size collection of elements of the **same type** stored in **contiguous memory**, accessed by index (0-based). Size must be a compile-time constant for built-in arrays (`int a[n]` with runtime `n` is a VLA: not standard C++, only a GCC/Clang extension).
-- **Address formula:** `addr(a[i]) = base + i * sizeof(T)`. With lower bound LB: `base + (i - LB) * w`. This is why access is O(1).
-- **Indexing identity:** `a[i] == *(a + i) == *(i + a) == i[a]`. Pointer arithmetic scales by `sizeof(T)`; `p + 1` moves to the next element, not the next byte.
-- **Types:** 1D array; 2D/multi-dimensional (stored **row-major** in C++); jagged (array of pointers, rows of different lengths); dynamic (`new T[n]`); `std::array<T,N>` (fixed, stack, no decay); `std::vector<T>` (dynamic, resizable, heap).
-- **2D address:** row-major `base + (i * cols + j) * w`; column-major `base + (j * rows + i) * w`. C/C++ use row-major, so iterate rows in the outer loop and columns in the inner loop for cache speed.
-- **Storage:** local arrays live on the **stack** (a huge local like `int a[10000000]` overflows it: make it global/static or use `vector`); `new[]` and `vector` data live on the **heap**; global/static arrays live in the data segment.
-- **Initialization:** local `int a[5];` = garbage; global/static = zero; `int a[5] = {1,2};` -> `{1,2,0,0,0}`; `int a[5] = {};` -> all zero; `int a[] = {1,2,3};` size deduced as 3.
-- **Pros:** O(1) random access, cache-friendly (spatial locality), no per-element pointer overhead, simple. **Cons:** fixed size (static arrays), O(n) insert/delete in the middle (shifting), no bounds checking, resizing means reallocation + copy.
-- **Applications:** lookup/frequency tables, DP tables, matrices/images, buffers, base of heaps, hash tables, stacks, queues, sorting and searching input.
+- [ ] fixed-size collection of elements of the **same type** stored in **contiguous memory**, accessed by index (0-based). Size must be a compile-time constant for built-in arrays (`int a[n]` with runtime `n` is a VLA: not standard C++, only a GCC/Clang extension).
+- [ ] **Address formula:** `addr(a[i]) = base + i * sizeof(T)`. With lower bound LB: `base + (i - LB) * w`. This is why access is O(1).
+- [ ] **Indexing identity:** `a[i] == *(a + i) == *(i + a) == i[a]`. Pointer arithmetic scales by `sizeof(T)`; `p + 1` moves to the next element, not the next byte.
+- [ ] **Types:** 1D array; 2D/multi-dimensional (stored **row-major** in C++); jagged (array of pointers, rows of different lengths); dynamic (`new T[n]`); `std::array<T,N>` (fixed, stack, no decay); `std::vector<T>` (dynamic, resizable, heap).
+- [ ] **2D address:** row-major `base + (i * cols + j) * w`; column-major `base + (j * rows + i) * w`. C/C++ use row-major, so iterate rows in the outer loop and columns in the inner loop for cache speed.
+- [ ] **Storage:** local arrays live on the **stack** (a huge local like `int a[10000000]` overflows it: make it global/static or use `vector`); `new[]` and `vector` data live on the **heap**; global/static arrays live in the data segment.
+- [ ] **Initialization:** local `int a[5];` = garbage; global/static = zero; `int a[5] = {1,2};` -> `{1,2,0,0,0}`; `int a[5] = {};` -> all zero; `int a[] = {1,2,3};` size deduced as 3.
+- [ ] **Pros:** O(1) random access, cache-friendly (spatial locality), no per-element pointer overhead, simple. **Cons:** fixed size (static arrays), O(n) insert/delete in the middle (shifting), no bounds checking, resizing means reallocation + copy.
+- [ ] **Applications:** lookup/frequency tables, DP tables, matrices/images, buffers, base of heaps, hash tables, stacks, queues, sorting and searching input.
 
 ## 2. Complexity
 

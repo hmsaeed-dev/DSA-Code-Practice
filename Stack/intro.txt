@@ -1,0 +1,6 @@
+Stack
+Pushdown List
+Last In First Out LIFO
+
+Linear data structure
+
