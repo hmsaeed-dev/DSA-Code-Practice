@@ -11,15 +11,24 @@ using namespace std;
 
 int main()
 {
-    int largest = 0;
     int num[5];
-    cout << "Enter the numbers one by one" << endl;
+    cout << "Enter 5 numbers: ";
 
-    for(int i=0; i<5; i++)
+    for (int i = 0; i < 5; i++)
     {
         cin >> num[i];
-        if(largest<num[i]){largest = num[i];}
     }
-    cout << "Largest : " << largest << endl;
+
+    int largest = num[0];
+    for (int i = 1; i < 5; i++)
+    {
+        if (num[i] > largest)
+        {
+            largest = num[i];
+        }
+    }
+    cout << "Largest = " << largest << endl;
+
+    return 0;
 
 }

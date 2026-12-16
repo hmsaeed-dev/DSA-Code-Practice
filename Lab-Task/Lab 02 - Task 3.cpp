@@ -8,10 +8,10 @@ the functions: count the shifts made by insertAtBeginning and the comparisons ma
 linearSearch and binarySearch. Fill the array with the sorted values 1, 2, 3, ... n for n = 10,
 100 and 1000. For each n, insert at the beginning (worst case for insertion), then search for the last
 element with both searches. Record your counts in a table like this one:
-n Shifts: insert at beginning Linear search comparisons Binary search steps
-10
-100
-1000
+n       Shifts: insert at beginning   Linear search comparisons   Binary search steps
+10      10                            11                          4
+100     100                           101                         7
+1000    1000                          1001                        10
 
 Answers:
 (a) When n becomes 10 times bigger:
@@ -26,6 +26,8 @@ Answers:
 #include <iostream>
 using namespace std;
 
+// Time Complexity: O(n) - shifts all n existing elements one position to the right
+// Space Complexity: O(1)
 int insertAtBeginning(int arr[], int &n, int val) {
     int shifts = 0;
     for (int i = n; i > 0; i--) {
@@ -37,6 +39,8 @@ int insertAtBeginning(int arr[], int &n, int val) {
     return shifts;
 }
 
+// Time Complexity: O(n) worst/average case, O(1) best case - linear scan
+// Space Complexity: O(1)
 int linearSearch(const int arr[], int n, int key) {
     int comparisons = 0;
     for (int i = 0; i < n; i++) {
@@ -48,6 +52,8 @@ int linearSearch(const int arr[], int n, int key) {
     return comparisons;
 }
 
+// Time Complexity: O(log n) worst/average case, O(1) best case - halves search range
+// Space Complexity: O(1)
 int binarySearch(const int arr[], int n, int key) {
     int steps = 0;
     int low = 0, high = n - 1;

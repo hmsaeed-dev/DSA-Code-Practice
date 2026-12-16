@@ -39,9 +39,9 @@ void display(const int students[], int n) {
         cout << "Array is empty." << endl;
         return;
     }
-    cout << "Students: ";
+    cout << "Students:";
     for (int i = 0; i < n; i++) {
-        cout << students[i] << " ";
+        cout << " " << students[i];
     }
     cout << endl;
 }
@@ -174,21 +174,25 @@ int main()
     // Initial register
     cout << "Initial register:" << endl;
     display(students, n);
+    cout << endl;
 
     // Insert 125 at the end
     insertAtEnd(students, n, MAX_SIZE, 125);
     cout << "After inserting 125 at the end:" << endl;
     display(students, n);
+    cout << endl;
 
     // Insert 95 at the beginning
     insertAtBeginning(students, n, MAX_SIZE, 95);
     cout << "After inserting 95 at the beginning:" << endl;
     display(students, n);
+    cout << endl;
 
     // Insert 108 at index 3
     insertAtPosition(students, n, MAX_SIZE, 3, 108);
     cout << "After inserting 108 at index 3:" << endl;
     display(students, n);
+    cout << endl;
 
     // Linear search for 115
     int idx = linearSearch(students, n, 115);
@@ -217,16 +221,19 @@ int main()
         cout << "Binary search for 100: found at index " << idx << endl;
     else
         cout << "Binary search for 100: not found" << endl;
+    cout << endl;
 
     // Delete from the end
     deleteFromEnd(students, n);
     cout << "After deleting from the end:" << endl;
     display(students, n);
+    cout << endl;
 
     // Delete from the beginning
     deleteFromBeginning(students, n);
     cout << "After deleting from the beginning:" << endl;
     display(students, n);
+    cout << endl;
 
     // Delete student 108 by searching for it first
     int pos108 = binarySearch(students, n, 108);

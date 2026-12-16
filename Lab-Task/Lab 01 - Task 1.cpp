@@ -10,14 +10,17 @@ using namespace std;
 
 int main()
 {
-    int num, sum=0;
-    cout << "Enter a number" << endl;
+    int num, sum = 0;
+    cout << "Enter n: ";
     cin >> num;
 
-    for(int i=1; i<=num; i++)
+    // Time Complexity: O(n) - loop runs n times from 1 to n
+    for (int i = 1; i <= num; i++)
     {
-        sum = sum + i; // Time complexiy O(n)
+        sum = sum + i;
     }
-    cout << "Sum : " << sum;
+    cout << "Sum = " << sum << endl;
+
+    return 0;
 }
 
