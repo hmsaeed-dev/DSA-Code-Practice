@@ -118,16 +118,3 @@ int main() {
 
     return 0;
 }
-
-/*
-Explanation: Why the second line ("Binary search for 101 (unsorted): not found") is wrong
-----------------------------------------------------------------------------------------
-Binary search only works on a sorted array because it assumes all values smaller than
-students[mid] are on the left and all larger values are on the right.
-On the unsorted array {120, 105, 150, 101, 130}:
-1. First check: mid = 2, students[2] = 150. Since 150 > 101, binary search searches the left half (0..1)
-   and throws away the right half (indices 3..4), even though 101 is at index 3.
-2. Second check: mid = 0, students[0] = 120. Since 120 > 101, high becomes -1 and the loop stops.
-So binary search wrongly reports "not found" even though 101 exists at index 3. Once the array is
-sorted into {101, 105, 120, 130, 150}, binary search works properly and finds 101 at index 0.
-*/
